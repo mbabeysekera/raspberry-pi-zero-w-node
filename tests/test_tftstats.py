@@ -3,9 +3,10 @@
 import unittest
 
 from tftstats import screens
-from tftstats.__main__ import parse_args, pin_orders
+from tftstats.__main__ import page_at, parse_args, pin_orders
 from tftstats.canvas import HEIGHT, WHITE, WIDTH, Canvas, text_width
 from tftstats.font import glyph
+from tftstats.pihole import PiHoleStats
 from tftstats.st7735 import Pins
 from tftstats.stats import Snapshot, cpu_times, memory
 
@@ -53,8 +54,21 @@ class ScreenTests(unittest.TestCase):
     def test_screens_render_a_full_frame(self):
         snapshot = Snapshot("a-very-long-host-name-indeed", "192.0.2.10", 250.0, 99.0,
                             1, 2, 1, 2, 0)
-        for canvas in (screens.stats(snapshot), screens.hello(Pins(), attempt=6)):
+        hole = PiHoleStats(10 ** 9, 10 ** 9, 100.0, 10 ** 9, 10 ** 6, False)
+        for canvas in (screens.system(snapshot), screens.pihole(hole),
+                       screens.pihole_error("not reachable"), screens.hello(Pins(), attempt=6)):
             self.assertEqual(len(canvas.buf), WIDTH * HEIGHT * 2)
+
+    def test_counts_fit_in_five_characters(self):
+        cases = {0: "0", 99_999: "99999", 100_000: "100K", 999_499: "999K",
+                 999_500: "1.0M", 1_250_000: "1.2M"}
+        for number, text in cases.items():
+            self.assertEqual(screens.compact(number), text)
+
+    def test_pages_take_turns(self):
+        pages = ("system", "pihole")
+        self.assertEqual([page_at(t, pages, 8) for t in (0, 7.9, 8, 16)],
+                         ["system", "system", "pihole", "system"])
 
     def test_scan_tries_all_six_orders(self):
         orders = pin_orders(Pins(1, 2, 3))
