@@ -1,0 +1,2 @@
+# Keep LF endings, also on Windows: these files are copied to and run on Linux.
+* text=auto eol=lf
