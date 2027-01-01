@@ -1,0 +1,18 @@
+# Start at boot: sudo systemctl enable --now tftstats@<user>
+# <user> owns the project folder in /home/<user>/raspberry-pi-zero-w-node.
+[Unit]
+Description=System and Pi-hole stats on the TFT display
+After=pihole-FTL.service
+
+[Service]
+User=%i
+WorkingDirectory=/home/%i/raspberry-pi-zero-w-node
+ExecStart=/usr/bin/python3 -m tftstats
+# lgpio creates a notification pipe; keep it out of the project folder.
+RuntimeDirectory=tftstats
+Environment=LG_WD=/run/tftstats
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

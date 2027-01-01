@@ -13,6 +13,7 @@ BLACK, WHITE = rgb(0, 0, 0), rgb(255, 255, 255)
 RED, GREEN, BLUE = rgb(255, 0, 0), rgb(0, 255, 0), rgb(0, 0, 255)
 YELLOW, CYAN = rgb(255, 255, 0), rgb(0, 255, 255)
 GREY, NAVY = rgb(64, 64, 64), rgb(0, 0, 128)
+PANEL = rgb(24, 32, 48)
 
 
 def text_width(message, scale=1):
@@ -32,6 +33,13 @@ class Canvas:
         for row in range(max(y, 0), min(y + h, HEIGHT)):
             start = (row * WIDTH + x0) * 2
             self.buf[start:start + len(row_bytes)] = row_bytes
+
+    def island(self, x, y, w, h, colour):
+        """A filled panel with rounded corners."""
+        for row, inset in ((0, 3), (1, 1), (2, 1)):
+            self.rect(x + inset, y + row, w - 2 * inset, 1, colour)
+            self.rect(x + inset, y + h - 1 - row, w - 2 * inset, 1, colour)
+        self.rect(x, y + 3, w, h - 6, colour)
 
     def text(self, x, y, message, colour, scale=1):
         for char in message:
