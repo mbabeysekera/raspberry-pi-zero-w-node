@@ -2,7 +2,7 @@
 
 from .font import glyph
 
-WIDTH, HEIGHT = 128, 160
+WIDTH, HEIGHT = 160, 128  # landscape
 
 
 def rgb(r, g, b):

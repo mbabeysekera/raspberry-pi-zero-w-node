@@ -2,7 +2,7 @@
 
 Raspberry Pi Zero 2 W SPI TFT display controller for system stats.
 
-A 1.8" 128x160 ST7735 display shows the host name, IP address, CPU load,
+A 1.8" ST7735 display, mounted in landscape (160x128), shows the host name, IP address, CPU load,
 temperature, memory, disk use and uptime.
 
 ## Wiring
@@ -54,7 +54,7 @@ python3 -m tftstats scan --hold 20   # try every order of A0, RESET and CS
 |---|---|
 | Noise, but no text | The A0, RESET or CS pin is wrong: run `scan`, then pass `--a0`, `--reset` and `--cs` |
 | The bar labelled RED looks blue | `--rgb` |
-| Border cut off, or noise along an edge | `--xoff 2 --yoff 1` |
+| Border cut off, or noise along an edge | `--xoff 1 --yoff 2` |
 | Dark screen, no backlight | Check power and the backlight connection |
 | `a pin is in use` | Check for `dtoverlay=spi0-0cs`, and for another running copy |
 

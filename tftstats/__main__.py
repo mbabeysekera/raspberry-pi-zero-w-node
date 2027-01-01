@@ -23,8 +23,8 @@ def parse_args(argv=None):
     p.add_argument("--interval", type=float, default=2.0, help="seconds between stats updates")
     p.add_argument("--hold", type=float, default=6.0, help="seconds per attempt in scan mode")
     p.add_argument("--rgb", action="store_true", help="use if red and blue are swapped")
-    p.add_argument("--xoff", type=int, default=0, help="often 2 on 'green tab' panels")
-    p.add_argument("--yoff", type=int, default=0, help="often 1 on 'green tab' panels")
+    p.add_argument("--xoff", type=int, default=0, help="often 1 on 'green tab' panels")
+    p.add_argument("--yoff", type=int, default=0, help="often 2 on 'green tab' panels")
     p.add_argument("--speed", type=int, default=8_000_000, help="SPI clock in Hz")
     return p.parse_args(argv)
 

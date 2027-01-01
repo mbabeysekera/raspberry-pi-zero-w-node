@@ -24,7 +24,8 @@ class ST7735:
         self._lgpio = lgpio
         self.pins = pins
         self._xoff, self._yoff = xoff, yoff
-        self._madctl = 0xC0 if rgb_order else 0xC8
+        # Landscape, rotated 90 degrees counter-clockwise from the panel's portrait.
+        self._madctl = 0x60 if rgb_order else 0x68
 
         self._spi = spidev.SpiDev()
         self._spi.open(0, 0)

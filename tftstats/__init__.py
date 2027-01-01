@@ -1,1 +1,1 @@
-"""System stats on a 128x160 ST7735 SPI display."""
+"""System stats on a 160x128 (landscape) ST7735 SPI display."""
