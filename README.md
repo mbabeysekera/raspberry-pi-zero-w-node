@@ -90,7 +90,7 @@ by hand, because only one copy can use the pins. Logs:
 | What you see | What to try |
 |---|---|
 | Noise, but no text | The A0, RESET or CS pin is wrong: run `scan`, then pass `--a0`, `--reset` and `--cs` |
-| The bar labelled RED looks blue | `--rgb` |
+| The bar labelled RED looks blue | `--bgr` |
 | Border cut off, or noise along an edge | `--xoff 1 --yoff 2` |
 | Pi-hole page says `no permission` | Join the `pihole` group, then log in again or restart the service |
 | Dark screen, no backlight | Check power and the backlight connection |

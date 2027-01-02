@@ -20,7 +20,7 @@ def hello(pins, attempt=None):
     if attempt:
         c.centred(4, f"TRY {attempt}", YELLOW, 2)
     c.centred(24, "HELLO WORLD", WHITE, 2)
-    # If the bar labelled RED looks blue, run again with --rgb.
+    # If the bar labelled RED looks blue, run again with --bgr.
     for y, name, colour in ((46, "RED", RED), (62, "GREEN", GREEN), (78, "BLUE", BLUE)):
         c.rect(14, y, WIDTH - 28, 13, colour)
         c.centred(y + 3, name, BLACK if name == "GREEN" else WHITE)
