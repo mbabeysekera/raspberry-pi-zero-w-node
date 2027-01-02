@@ -16,7 +16,7 @@ class Pins:
 
 
 class ST7735:
-    def __init__(self, pins=Pins(), *, rgb_order=False, xoff=0, yoff=0, speed_hz=8_000_000):
+    def __init__(self, pins=Pins(), *, bgr_order=False, xoff=0, yoff=0, speed_hz=8_000_000):
         # Imported here so that drawing and tests work without the hardware libraries.
         import lgpio
         import spidev
@@ -25,7 +25,7 @@ class ST7735:
         self.pins = pins
         self._xoff, self._yoff = xoff, yoff
         # Landscape, rotated 90 degrees counter-clockwise from the panel's portrait.
-        self._madctl = 0x60 if rgb_order else 0x68
+        self._madctl = 0x68 if bgr_order else 0x60
 
         self._spi = spidev.SpiDev()
         self._spi.open(0, 0)

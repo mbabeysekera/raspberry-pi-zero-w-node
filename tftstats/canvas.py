@@ -11,9 +11,18 @@ def rgb(r, g, b):
 
 BLACK, WHITE = rgb(0, 0, 0), rgb(255, 255, 255)
 RED, GREEN, BLUE = rgb(255, 0, 0), rgb(0, 255, 0), rgb(0, 0, 255)
-YELLOW, CYAN = rgb(255, 255, 0), rgb(0, 255, 255)
-GREY, NAVY = rgb(64, 64, 64), rgb(0, 0, 128)
-PANEL = rgb(24, 32, 48)
+YELLOW = rgb(255, 255, 0)
+
+# The stats pages use the Dracula terminal theme. The pure colours above are for
+# the test card, which has to show the panel's colour order.
+BACKGROUND = rgb(30, 31, 41)
+PANEL = rgb(68, 71, 90)
+TEXT = rgb(248, 248, 242)
+ACCENT = rgb(189, 147, 249)  # purple
+LABEL = rgb(139, 233, 253)  # cyan
+GOOD = rgb(80, 250, 123)  # green
+WARN = rgb(241, 250, 140)  # yellow
+BAD = rgb(255, 85, 85)  # red
 
 
 def text_width(message, scale=1):
@@ -22,7 +31,7 @@ def text_width(message, scale=1):
 
 class Canvas:
     def __init__(self):
-        self.buf = bytearray(WIDTH * HEIGHT * 2)
+        self.buf = bytearray(BACKGROUND.to_bytes(2, "big") * (WIDTH * HEIGHT))
 
     def rect(self, x, y, w, h, colour):
         """Fill a rectangle; anything outside the screen is clipped."""

@@ -30,7 +30,7 @@ def parse_args(argv=None):
     p.add_argument("--reset", type=int, default=defaults.reset)
     p.add_argument("--cs", type=int, default=defaults.cs)
     p.add_argument("--hold", type=float, default=6.0, help="seconds per attempt in scan mode")
-    p.add_argument("--rgb", action="store_true", help="use if red and blue are swapped")
+    p.add_argument("--bgr", action="store_true", help="use if red and blue are swapped")
     p.add_argument("--xoff", type=int, default=0, help="often 1 on 'green tab' panels")
     p.add_argument("--yoff", type=int, default=0, help="often 2 on 'green tab' panels")
     p.add_argument("--speed", type=int, default=8_000_000, help="SPI clock in Hz")
@@ -74,7 +74,7 @@ def show_stats(display, args):
 
 def run(args):
     pins = Pins(args.a0, args.reset, args.cs)
-    options = {"rgb_order": args.rgb, "xoff": args.xoff, "yoff": args.yoff,
+    options = {"bgr_order": args.bgr, "xoff": args.xoff, "yoff": args.yoff,
                "speed_hz": args.speed}
 
     if args.mode == "hello":
